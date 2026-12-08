@@ -5,5 +5,5 @@ const shape={horn:'M20 35L8 7L35 25M74 35L86 7L59 25',bone:'M25 66L12 79L25 86L3
 const catalog={};for(const [id,name,color,kind] of themes){for(const glow of [false,true]){const key='freak_'+id+(glow?'_glow':'');catalog[key]={name:(glow?'Glowing ':'')+name,color:glow?color:'#a6a18b',kind,glow};}}catalog.freak_pitman_clean={name:'Clean Pitman',color:'#e2c99b',kind:'horn',glow:false};
 function art(item){const c=item.color;return '<path d="'+shape[item.kind]+'" fill="#514b3c" stroke="'+c+'" stroke-width="4" stroke-linejoin="round"/><path d="M24 29Q47 15 70 29L78 56L64 79H30L16 56Z" fill="#36474a" stroke="#a99a75" stroke-width="3"/><path d="M24 43L42 48L38 58L23 53ZM70 43L52 48L56 58L71 53Z" fill="'+c+'" '+(item.glow?'class="glow"':'')+'/><path d="M36 65H58L54 73H40Z" fill="#16292d" stroke="'+c+'"/>';}
 function install(){if(typeof Ac==='undefined'||typeof C0==='undefined')return false;for(const [key,item] of Object.entries(catalog)){Ac.mask[key]=[item.name,item.color,'Frontier Freakfest • development preview'];C0[key]=art(item)}return true}
-window.freak136Catalog=catalog;window.freak136Install=install;
+window.freak136Catalog=catalog;window.freak136Install=install;install();
 })();
