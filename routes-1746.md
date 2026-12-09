@@ -1,0 +1,2 @@
+# DEV 1746 experimental battlefield routes
+Four switchback waypoint patterns across existing twelve map families, fewer debris blocks, expanded AI wall candidate search. Existing path validation and fallback retained. Dynamic entrances remain governed by existing spawn setting. Waypoint generation and syntax checked; full pathfinder, balance, map visuals and iPhone runtime not verified. No production change.
