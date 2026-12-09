@@ -1,0 +1,2 @@
+# Mobile stability 1743
+Adaptive mobile load shedding: real-time shadows disabled at nine turrets or sustained low FPS, combat water reflection refresh skipped, particles capped, optional contact effects suppressed and texture scans reduced. No changes to combat simulation or content. New release diagnostic fields expose draw calls, triangles and simulation benchmark. Syntax, source anchors and isolated load-shedding test passed. Device testing pending. Rollback: restore 1742 manifest.
