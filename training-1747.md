@@ -1,0 +1,2 @@
+# DEV 1747
+Default 50 attempts, presets 10/50/100/500/continuous, 3x speed on new and restored training attempts. Watched training batch follows speed selection; fast simulation retains existing 60-step batch. Mobile floating text capped at eight; AI Fat Man construction limited by fleet size. Existing checkpoint and learning behavior retained. Syntax, source anchors and isolated AI guard verified. Full browser runtime, headless mode, further map polish and ZIP pending. Production unchanged.
