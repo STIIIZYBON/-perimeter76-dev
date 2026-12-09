@@ -1,0 +1,2 @@
+# DEV 1745 — training control scroll hotfix
+Separate fixed action grid from scrollable live diagnostic output; preserve output scroll offset; suppress panel repositioning during open state; safe-area anchored panel. Previous stability changes retained. Syntax and source anchor checks passed; iPhone touch behavior not yet verified. No production changes.
