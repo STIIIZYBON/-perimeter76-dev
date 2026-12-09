@@ -1,7 +1,12 @@
 {
-  "version": "9.10.152",
+  "version": "9.10.153",
   "parts": 19,
   "assetRevision": "131",
-  "overlay": "ui-152.txt",
-  "entry": "launch-129.html"
+  "overlay": "ui-153.txt",
+  "entry": "launch-153.html",
+  "channel": "development",
+  "accounts": false,
+  "cloudSaves": false,
+  "developerTools": true,
+  "experimentalUnlocks": true
 }
