@@ -1,0 +1,2 @@
+# DEV 1744
+Reuse the existing reference-counted primitive geometry pool for turret models. Cap AI cryo/syringer proportions and require current route coverage for attack turret placements. Support infrastructure can use nearby turret coverage instead. Registry validation is reported instead of throwing; defer registry if catalog absent. DEV button moved lower and shortened. Tests: syntax, source anchors, isolated AI policy. Full rendering, pool disposal audit, runtime FPS and training endurance remain pending. Rollback: restore 1743 manifest.
