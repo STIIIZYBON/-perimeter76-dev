@@ -1,18 +1,18 @@
 {
-  "version": "9.10.172",
+  "version": "9.10.173",
   "parts": 19,
   "assetRevision": "131",
-  "overlay": "ui-172.txt",
+  "overlay": "ui-173.txt",
   "entry": "index.html",
   "channel": "development",
   "accounts": false,
   "cloudSaves": false,
   "developerTools": true,
   "experimentalUnlocks": true,
-  "bootstrap": "release-bootstrap-172.js",
-  "assembler": "assemble-172.js",
+  "bootstrap": "release-bootstrap-173.js",
+  "assembler": "assemble-173.js",
   "cosmeticModule": "freak160-module.txt",
   "maskModule": "mask160-module.txt",
   "expectedMasks": 69,
-  "familyModule": "origins172-module.txt"
+  "familyModule": "origins173-module.txt"
 }
