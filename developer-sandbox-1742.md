@@ -1,0 +1,2 @@
+# Developer sandbox 1742
+Default full preset grants 9999 virtual points, level floor 100, player skill tree perks, cosmetic access and starting resources. Balance and player presets available. Sandbox match commit and checkpoint writes blocked; direct menu changes may still persist locally. No production changes. Dedicated god mode, spawn controls and exhaustive unlock audit pending. Syntax and isolated profile test passed; browser runtime unverified.
