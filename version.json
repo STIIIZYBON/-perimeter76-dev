@@ -1,14 +1,14 @@
 {
-  "version": "9.10.159",
+  "version": "9.10.160",
   "parts": 19,
   "assetRevision": "131",
-  "overlay": "ui-159.txt",
+  "overlay": "ui-160.txt",
   "entry": "index.html",
   "channel": "development",
   "accounts": false,
   "cloudSaves": false,
   "developerTools": true,
   "experimentalUnlocks": true,
-  "bootstrap": "release-bootstrap-159.js",
-  "assembler": "assemble-159.js"
+  "bootstrap": "release-bootstrap-160.js",
+  "assembler": "assemble-160.js"
 }
