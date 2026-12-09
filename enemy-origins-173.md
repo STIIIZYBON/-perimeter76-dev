@@ -1,0 +1,2 @@
+# Enemy Origins 173
+Combat identity pass: demons resist selected energy turret direct damage; automatons repair; sentinel repairs nearby robots; bees heal local hive allies and disorient defenses. Boars charge. Selected new enemies enter Endless pools. Bee spawning is not implemented. Existing enemy definitions and cosmetic catalog unchanged. Syntax, original patch anchors and isolated damage/pool tests passed. Device runtime not certified. Rollback: restore 172 manifest.
