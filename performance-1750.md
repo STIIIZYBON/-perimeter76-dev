@@ -1,0 +1,2 @@
+# DEV 1750
+Display orientation moved into Settings > Display modal, no persistent field overlay. Fast isolated training optionally caps renderer at 4 FPS and skips frequent visual passes; watch mode restores normal rendering. Master export includes storage isolation and reduced rendering state. Syntax, anchors and isolated frame cap checks passed. Full browser runtime and FPS measurements pending. Commander labels, camera framing, mesh simplification and AI spending deferred. Production and live unchanged.
