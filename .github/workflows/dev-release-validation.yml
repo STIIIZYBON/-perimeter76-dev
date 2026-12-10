@@ -15,3 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tools/validate-release.cjs
+
+      - name: Verify validator rejects unsafe policy and missing assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp version.json /tmp/st-original-manifest.json
+          trap 'cp /tmp/st-original-manifest.json version.json' EXIT
+          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync("version.json"));m.accounts=true;fs.writeFileSync("version.json",JSON.stringify(m))'
+          if node tools/validate-release.cjs; then echo 'Unsafe policy accepted'; exit 1; fi
+          cp /tmp/st-original-manifest.json version.json
+          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync("version.json"));m.overlay="missing-ci-fixture.txt";fs.writeFileSync("version.json",JSON.stringify(m))'
+          if node tools/validate-release.cjs; then echo 'Missing asset accepted'; exit 1; fi
+          cp /tmp/st-original-manifest.json version.json
+          node tools/validate-release.cjs
