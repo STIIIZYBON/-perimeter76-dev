@@ -1,0 +1,26 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const read = p => { assert.match(p,/^[\w.-]+$/); return fs.readFileSync(p,'utf8'); };
+(async()=>{
+ const m=JSON.parse(read('version.json'));
+ assert.equal(m.channel,'development');
+ for(const k of ['accounts','cloudSaves']) assert.equal(m[k],false);
+ for(const k of ['developerTools','experimentalUnlocks']) assert.equal(m[k],true);
+ assert.match(m.version,/^9\.10\.\d+$/);
+ for(const k of ['entry','bootstrap','assembler','overlay','cosmeticModule','maskModule','familyModule']) assert.ok(read(m[k]).length>0,k);
+ new vm.Script(read(m.bootstrap),{filename:m.bootstrap});
+ let html='',status={};
+ const sandbox={fetch:async url=>{const p=url.split('?')[0];const data=read(p);return {ok:true,status:200,text:async()=>data,json:async()=>JSON.parse(data)}},document:{getElementById:()=>status,open(){},write(v){html=v},close(){}},console};
+ await new vm.Script(read(m.assembler),{filename:m.assembler}).runInNewContext(sandbox);
+ assert.ok(html.length>0,status.textContent||'Assembler produced no output');
+ assert.ok(html.includes('st-release-manifest'));
+ assert.ok(html.includes(m.version));
+ let count=0;
+ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+ const attrs=match[1];if(/\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap|module)["']/i.test(attrs))continue;
+ new vm.Script(match[2],{filename:'assembled-inline-'+(++count)+'.js'});
+ }
+ assert.ok(count>0,'No classic scripts checked');
+ console.log('Assembly passed:',m.version,html.length,'characters;',count,'classic scripts checked; browser/module runtime not tested');
+})().catch(e=>{console.error(e);process.exitCode=1});
