@@ -1,0 +1,2 @@
+# DEV 1749
+Developer profile/checkpoint and selected training keys namespaced. On the dev path only, copy legacy shared records if destination absent; never delete or overwrite legacy records. Existing same-origin legacy records cannot be attributed to dev vs live; copies are for dev testing only. No migration back. Migration reports partial failures and retries next launch. Guard benchmark startup and developerRun. Selected keys only; other preferences remain shared. Syntax and isolated migration tests passed; full browser runtime pending. Production and live unchanged.
