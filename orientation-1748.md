@@ -1,0 +1,2 @@
+# DEV 1748
+Auto orientation default, optional landscape-only prompt, persistent local preference, visible continue-in-portrait action. No native orientation lock requested; device rotation lock remains OS-controlled. Existing responsive layouts retained, training panel widened in portrait. Syntax and isolated orientation state tests passed; device UI pending. Production unchanged.
