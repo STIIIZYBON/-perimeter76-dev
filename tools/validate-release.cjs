@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
+const {spawnSync}=require('node:child_process');
 const assert = require('node:assert/strict');
 const read = p => { assert.match(p,/^[\w.-]+$/); return fs.readFileSync(p,'utf8'); };
 (async()=>{
@@ -16,11 +17,13 @@ const read = p => { assert.match(p,/^[\w.-]+$/); return fs.readFileSync(p,'utf8'
  assert.ok(html.length>0,status.textContent||'Assembler produced no output');
  assert.ok(html.includes('st-release-manifest'));
  assert.ok(html.includes(m.version));
- let count=0;
+ let count=0, modules=0;
  for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
- const attrs=match[1];if(/\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap|module)["']/i.test(attrs))continue;
+ const attrs=match[1];
+ if(!/\bsrc\s*=/.test(attrs)&&/type\s*=\s*["']module["']/i.test(attrs)){const result=spawnSync(process.execPath,['--input-type=module','--check'],{input:match[2],encoding:'utf8',maxBuffer:4*1024*1024});assert.equal(result.status,0,result.stderr||String(result.error||'Module syntax check failed'));modules++;continue;}
+ if(/\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap|module)["']/i.test(attrs))continue;
  new vm.Script(match[2],{filename:'assembled-inline-'+(++count)+'.js'});
  }
  assert.ok(count>0,'No classic scripts checked');
- console.log('Assembly passed:',m.version,html.length,'characters;',count,'classic scripts checked; browser/module runtime not tested');
+ console.log('Assembly passed:',m.version,html.length,'characters;',count,'classic scripts checked; '+modules+' modules checked; browser runtime not tested');
 })().catch(e=>{console.error(e);process.exitCode=1});
