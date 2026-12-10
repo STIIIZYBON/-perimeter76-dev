@@ -1,0 +1,17 @@
+name: Development release validation
+on:
+  push:
+    branches:
+      - 'automation/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/validate-release.cjs
