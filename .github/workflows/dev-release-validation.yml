@@ -29,3 +29,6 @@ jobs:
           if node tools/validate-release.cjs; then echo 'Missing asset accepted'; exit 1; fi
           cp /tmp/st-original-manifest.json version.json
           node tools/validate-release.cjs
+
+      - name: Launcher recovery regression
+        run: node tools/test-launcher.cjs
