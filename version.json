@@ -1,5 +1,5 @@
 {
-  "version": "9.10.1754",
+  "version": "9.10.1755",
   "parts": 19,
   "assetRevision": "131",
   "overlay": "ui-1752.txt",
@@ -9,8 +9,8 @@
   "cloudSaves": false,
   "developerTools": true,
   "experimentalUnlocks": true,
-  "bootstrap": "release-bootstrap-1754.js",
-  "assembler": "assemble-1754.js",
+  "bootstrap": "release-bootstrap-1755.js",
+  "assembler": "assemble-1755.js",
   "cosmeticModule": "freak174-module.txt",
   "maskModule": "mask174-module.txt",
   "expectedMasks": 84,
