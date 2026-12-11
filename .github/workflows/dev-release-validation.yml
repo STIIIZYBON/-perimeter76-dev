@@ -32,3 +32,6 @@ jobs:
 
       - name: Launcher recovery regression
         run: node tools/test-launcher.cjs
+
+      - name: AI reserve policy regression
+        run: node tools/test-ai-reserve.cjs
