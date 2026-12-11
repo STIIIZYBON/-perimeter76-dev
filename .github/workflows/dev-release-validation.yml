@@ -35,3 +35,6 @@ jobs:
 
       - name: AI reserve policy regression
         run: node tools/test-ai-reserve.cjs
+
+      - name: Idle turret upgrade regression
+        run: node tools/test-idle-upgrades.cjs
