@@ -1,0 +1,14 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const m=JSON.parse(fs.readFileSync('version.json','utf8')),a=fs.readFileSync(m.assembler,'utf8');
+const start=a.indexOf('function st1755IdleUpgrade('),end=a.indexOf('function botUpgradeScore(',start);
+assert.ok(start>=0&&end>start);
+const fn=new Function(a.slice(start,end)+'return st1755IdleUpgrade')();
+const idle={activeSeconds:681,readyChecks:17033,shots:0};
+assert.equal(fn({type:'nuke',damageDone:0},idle,false),true);
+assert.equal(fn({type:'gauss',damageDone:0},idle,false),true);
+assert.equal(fn({type:'nuke',damageDone:0},idle,true),false);
+assert.equal(fn({type:'laser',damageDone:100},idle,false),false);
+assert.equal(fn({type:'laser'}, {...idle,shots:1},false),false);
+assert.equal(fn({type:'laser'}, {...idle,activeSeconds:10},false),false);
+for(const type of ['cryo','syringer','repairdrone','shieldgen','repairpost','ammodepot','radarpost'])assert.equal(fn({type},idle,false),false);
+console.log('Idle upgrade guard regression passed');
