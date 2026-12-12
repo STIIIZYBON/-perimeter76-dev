@@ -44,3 +44,6 @@ jobs:
 
       - name: Simulation settings regression
         run: node tools/test-simulation-settings.cjs
+
+      - name: Training responsiveness regression
+        run: node tools/test-training-yield.cjs
