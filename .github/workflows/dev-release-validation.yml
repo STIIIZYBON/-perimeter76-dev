@@ -41,3 +41,6 @@ jobs:
 
       - name: Turret recovery regression
         run: node tools/test-turret-recovery.cjs
+
+      - name: Simulation settings regression
+        run: node tools/test-simulation-settings.cjs
