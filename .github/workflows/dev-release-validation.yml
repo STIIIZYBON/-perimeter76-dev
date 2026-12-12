@@ -53,3 +53,6 @@ jobs:
 
       - name: CAMP triage regression
         run: node tools/test-camp-triage.cjs
+
+      - name: Center spiral regression
+        run: node tools/test-center-spiral.cjs
