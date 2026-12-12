@@ -47,3 +47,6 @@ jobs:
 
       - name: Training responsiveness regression
         run: node tools/test-training-yield.cjs
+
+      - name: Uranium defense regression
+        run: node tools/test-uranium-defense.cjs
