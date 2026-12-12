@@ -1,0 +1,12 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const m=JSON.parse(fs.readFileSync('version.json')),a=fs.readFileSync(m.assembler,'utf8');
+const start=a.indexOf('function st1756Protection('),end=a.indexOf(' function qs(',start);
+assert.ok(start>=0&&end>start);
+const {st1756Protection:p,st1756Tick:tick,st1756Eligible:eligible}=new Function(a.slice(start,end)+';return {st1756Protection,st1756Tick,st1756Eligible}')();
+let t={};assert.equal(p(t,20,{stun:2.2}).effects.stun,2);assert.equal(p(t,20,{stun:2}),null);assert.equal(eligible(t),false);
+t.stunTimer=2;tick(t,1);assert.equal(eligible(t),false);assert.equal(p(t,20,{stun:2}).effects.stun,undefined);
+tick(t,1);t.stunTimer=0;assert.equal(p(t,20,{stun:2}).damage,10);
+tick(t,4);assert.equal(p(t,20,{stun:4},true).effects.stun,3);
+assert.equal(p(t,2,{},false,true).damage,2);
+let shield={};p(shield,5,{stun:1},false,false,true);assert.equal(shield.stunGuard1756,6);
+console.log('Turret recovery policy passed');
