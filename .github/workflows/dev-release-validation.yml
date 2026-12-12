@@ -50,3 +50,6 @@ jobs:
 
       - name: Uranium defense regression
         run: node tools/test-uranium-defense.cjs
+
+      - name: CAMP triage regression
+        run: node tools/test-camp-triage.cjs
