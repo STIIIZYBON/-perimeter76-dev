@@ -1,0 +1,29 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const {spawnSync}=require('node:child_process');
+const assert = require('node:assert/strict');
+const read = p => { assert.match(p,/^[\w.-]+$/); return fs.readFileSync(p,'utf8'); };
+(async()=>{
+ const m=JSON.parse(read('preview-version.json'));
+ assert.equal(m.channel,'preview'); assert.equal(m.storagePrefix,'stiiizybon-preview:');
+ for(const k of ['accounts','cloudSaves']) assert.equal(m[k],false);
+ for(const k of ['developerTools','experimentalUnlocks']) assert.equal(m[k],false);
+ assert.match(m.version,/^9\.10\.\d+$/);
+ for(const k of ['entry','bootstrap','assembler','overlay','cosmeticModule','maskModule','familyModule']) assert.ok(read(m[k]).length>0,k);
+ new vm.Script(read(m.bootstrap),{filename:m.bootstrap});
+ let html='',status={};
+ const sandbox={fetch:async url=>{const p=url.split('?')[0];const data=read(p);return {ok:true,status:200,text:async()=>data,json:async()=>JSON.parse(data)}},document:{getElementById:()=>status,open(){},write(v){html=v},close(){}},console};
+ await new vm.Script(read(m.assembler),{filename:m.assembler}).runInNewContext(sandbox);
+ assert.ok(html.length>0,status.textContent||'Assembler produced no output');
+ assert.ok(html.includes('st-release-manifest'));
+ assert.ok(html.includes(m.version));assert.ok(html.includes('stiiizybon-preview:perimeter76_profiles_v1'));assert.ok(!html.includes('stiiizybon-dev:perimeter76_profiles_v1'));assert.ok(!html.includes('Math.max(v.gold,50000)'));assert.ok(html.includes('function stDev1742Enabled(){return false}'));assert.ok(html.includes('const isolatedBench=false&&'));assert.ok(!html.includes("action('Settings','Developer Lab'"));const boot=read(m.bootstrap);const win={};new vm.Script(boot).runInNewContext({document:{getElementById:()=>({textContent:JSON.stringify(m)})},window:win});assert.equal(win.stReleaseConfig.channel,'preview');assert.equal(win.stReleaseConfig.developerTools,false);assert.throws(()=>new vm.Script(boot).runInNewContext({document:{getElementById:()=>({textContent:JSON.stringify({...m,developerTools:true})})},window:{}}));
+ let count=0, modules=0;
+ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+ const attrs=match[1];
+ if(!/\bsrc\s*=/.test(attrs)&&/type\s*=\s*["']module["']/i.test(attrs)){const result=spawnSync(process.execPath,['--input-type=module','--check'],{input:match[2],encoding:'utf8',maxBuffer:4*1024*1024});assert.equal(result.status,0,result.stderr||String(result.error||'Module syntax check failed'));modules++;continue;}
+ if(/\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap|module)["']/i.test(attrs))continue;
+ new vm.Script(match[2],{filename:'assembled-inline-'+(++count)+'.js'});
+ }
+ assert.ok(count>0,'No classic scripts checked');
+ console.log('Assembly passed:',m.version,html.length,'characters;',count,'classic scripts checked; '+modules+' modules checked; browser runtime not tested');
+})().catch(e=>{console.error(e);process.exitCode=1});
