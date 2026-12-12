@@ -56,3 +56,6 @@ jobs:
 
       - name: Center spiral regression
         run: node tools/test-center-spiral.cjs
+
+      - name: Offline production preview validation
+        run: node tools/validate-preview.cjs
