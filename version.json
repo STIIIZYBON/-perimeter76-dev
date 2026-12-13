@@ -1,18 +1,20 @@
 {
-  "version": "9.10.1769",
+  "version": "9.10.1770",
   "parts": 19,
   "assetRevision": "131",
-  "overlay": "ui-1769.txt",
+  "overlay": "ui-1770.txt",
   "entry": "index.html",
   "channel": "development",
   "accounts": false,
   "cloudSaves": false,
   "developerTools": true,
   "experimentalUnlocks": true,
-  "bootstrap": "release-bootstrap-1769.js",
-  "assembler": "assemble-1769.js",
+  "bootstrap": "release-bootstrap-1770.js",
+  "assembler": "assemble-1770.js",
   "cosmeticModule": "freak174-module.txt",
   "maskModule": "mask174-module.txt",
   "expectedMasks": 84,
-  "familyModule": "origins1744-module.txt"
+  "familyModule": "origins1744-module.txt",
+  "sharedGameplay": "shared-gameplay-1770.json",
+  "sharedHud": "shared-hud-1770.txt"
 }
