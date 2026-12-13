@@ -1,0 +1,2 @@
+# Preview 9.10.1768
+Direct commander ability lightning icon with readiness and cooldown. Smart/manual toggle, smart default activates existing ability when an enemy is within rally range. Existing engine cooldown and reward accounting retained; no AI practice flag changes. Clean runs excluded from new shortcut. Correct AI toggle auto-wave label. Specialist-specific heuristics and device tests remain outstanding.
