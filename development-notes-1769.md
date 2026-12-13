@@ -1,0 +1,2 @@
+# Development 9.10.1769
+Port preview 1764–1768 player-facing layout, combat shortcut, auto-wave labels, rotation, camera HUD, and smart/manual ability HUD into development. Keep existing development namespace, migration, developer tools, experimental unlocks and sandbox. Preview stays 1768. This is a selective parity pass, not a shared-source refactor; extract common patches into channel-neutral modules after validation. No production account or cloud-save changes.

@@ -17,7 +17,7 @@ const read = p => { assert.match(p,/^[\w.-]+$/); return fs.readFileSync(p,'utf8'
  assert.ok(html.length>0,status.textContent||'Assembler produced no output');
  assert.ok(html.includes('st-release-manifest'));
  assert.ok(html.includes(m.version));
- let count=0, modules=0;
+ assert.ok(html.includes('stiiizybon-dev:perimeter76_profiles_v1'));assert.ok(!html.includes('stiiizybon-preview:perimeter76_profiles_v1'));assert.ok(html.includes('combat1765-shortcut'));assert.ok(html.includes('preview1767-hud-script'));assert.ok(html.includes('preview1768-ability-ui'));assert.ok(html.includes('function st1766OrbitOffset'));assert.ok(html.includes("action('Training','Sandbox','Reward-free practice'"));assert.ok(html.includes('Math.max(v.gold,50000)'));let count=0, modules=0;
  for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
  const attrs=match[1];
  if(!/\bsrc\s*=/.test(attrs)&&/type\s*=\s*["']module["']/i.test(attrs)){const result=spawnSync(process.execPath,['--input-type=module','--check'],{input:match[2],encoding:'utf8',maxBuffer:4*1024*1024});assert.equal(result.status,0,result.stderr||String(result.error||'Module syntax check failed'));modules++;continue;}
